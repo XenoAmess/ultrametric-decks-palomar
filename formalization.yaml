@@ -1,0 +1,1043 @@
+version: "v0.4"
+project:
+  name: Minimum Reconstruction Orders for Three-Level Ultrametric Spaces
+  description: >-
+    Reconstruct a finite three-level ultrametric space from the exact multiset
+    of isometry types of its k-point subsets. For three equal rows with three
+    nonempty cells each, six points suffice at row sizes at least nine precisely
+    below the residue thresholds 156, 409 and 488. The development also treats
+    the boundary order for arbitrary row counts and saturation at fixed row size.
+  authors: [Jin Xu]
+  responsible_maintainers: [Jin Xu]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C60, 54E35, 05A17, 11D72]
+sources:
+  - title: Minimum Reconstruction Orders for Three-Level Ultrametric Spaces
+    type: article
+    id: 10.5281/zenodo.25635367
+    location: https://doi.org/10.5281/zenodo.25635367
+    relationship: formalizes
+    authors: [Jin Xu]
+    note: Preprint v1 includes the original sources, table generators and bibliography.
+status:
+  scope: >-
+    The 246 explicit comparison statements cover 18 groups in the v1 archive.
+    These include the main theorems, lemmas, corollaries, constructions, examples,
+    auxiliary computations, enumeration, metric interpretation and the exact
+    subset-frequency model. Three-row reconstruction is decided for every row size
+    through 512. Above this interval the seven-versus-nine criterion is conditional
+    on a precise equal-power-sum test.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex assisted in literature searches, mathematical arguments, examples,
+        Lean proofs, Python calculations, drafting, revision and preparing the
+        comparison. Lean 4.37.1 and the pinned Mathlib revision check the proofs.
+  notes: AI contributions include the main results and proofs.
+fidelity:
+  divergences: >-
+    Row sizes are natural numbers with a validity predicate. Each card is encoded
+    using nested multisets with empty slots. The geometry theorem treats arbitrary
+    zero capacities. Moments are integral. Arithmetic table nodes enter via the
+    proof dependencies of the endpoint results. Independent timing data, literature
+    attributions and the open existence question are outside the comparison.
+review:
+  status: agent-reviewed
+  notes: The preflight checks encoded statements. No journal peer review is claimed.
+alignment:
+  namespace: Ultra
+  statements:
+    - source: "H3 — Proposition 3.3. Boundary criterion and product lemma"
+      lean: Ultra.Border.boundary
+      module: Ultra.Boundary
+      status: proved
+    - source: "H3 — Proposition 3.3. Boundary criterion and product lemma"
+      lean: Ultra.Border.changes_ne
+      module: Ultra.Boundary
+      status: proved
+    - source: "H3 — Proposition 3.3. Boundary criterion and product lemma"
+      lean: Ultra.Border.diff
+      module: Ultra.Border
+      status: proved
+    - source: "H3 — Proposition 3.3. Boundary criterion and product lemma"
+      lean: Ultra.Border.difference
+      module: Ultra.Boundary
+      status: proved
+    - source: "H3 — Proposition 3.3. Boundary criterion and product lemma"
+      lean: Ultra.Border.last_ne
+      module: Ultra.Border
+      status: proved
+    - source: "H3 — Proposition 3.3. Boundary criterion and product lemma"
+      lean: Ultra.Border.linear
+      module: Ultra.Border
+      status: proved
+    - source: "H3 — Proposition 3.3. Boundary criterion and product lemma"
+      lean: Ultra.Border.many_changes
+      module: Ultra.Boundary
+      status: proved
+    - source: "H3 — Proposition 3.3. Boundary criterion and product lemma"
+      lean: Ultra.Border.product
+      module: Ultra.Border
+      status: proved
+    - source: "H3 — Proposition 3.3. Boundary criterion and product lemma"
+      lean: Ultra.Border.shift_index
+      module: Ultra.Border
+      status: proved
+    - source: "H3 — Proposition 3.3. Boundary criterion and product lemma"
+      lean: Ultra.Border.single_value
+      module: Ultra.Boundary
+      status: proved
+    - source: "H3 — Proposition 3.3. Boundary criterion and product lemma"
+      lean: Ultra.Border.singletons
+      module: Ultra.Boundary
+      status: proved
+    - source: "H3 — Proposition 3.3. Boundary criterion and product lemma"
+      lean: Ultra.Border.split_layer
+      module: Ultra.Border
+      status: proved
+    - source: "H3 — Proposition 3.3. Boundary criterion and product lemma"
+      lean: Ultra.Border.three_layers
+      module: Ultra.Border
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.add_test
+      module: Ultra.Counting
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.adjust_pos
+      module: Ultra.Counting
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.cell_count
+      module: Ultra.Subset
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.convert_count
+      module: Ultra.Counting
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.double_count
+      module: Ultra.Subset
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.enumerated
+      module: Ultra.Counting
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.freq_step
+      module: Ultra.Counting
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.overflow
+      module: Ultra.Subset
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.pad
+      module: Ultra.Subset
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.point
+      module: Ultra.Counting
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.row_choose
+      module: Ultra.Subset
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.row_count
+      module: Ultra.Subset
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.row_pos
+      module: Ultra.Subset
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.scale_test
+      module: Ultra.Counting
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.scan_perm
+      module: Ultra.Counting
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.subset_moments
+      module: Ultra.Subset
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.subsets_iff
+      module: Ultra.Subset
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.subsets_recover
+      module: Ultra.Subset
+      status: proved
+    - source: "D0 — Sections 1, 2, 6. Exact subset frequencies"
+      lean: Ultra.Cards.three_freq
+      module: Ultra.Subset
+      status: proved
+    - source: "E3 — Lemma 4.2. Local certificate calculus and translation"
+      lean: Ultra.Check.checked
+      module: Ultra.Check
+      status: proved
+    - source: "E3 — Lemma 4.2. Local certificate calculus and translation"
+      lean: Ultra.Check.combine
+      module: Ultra.Chunk
+      status: proved
+    - source: "E3 — Lemma 4.2. Local certificate calculus and translation"
+      lean: Ultra.Check.covered
+      module: Ultra.Check
+      status: proved
+    - source: "E3 — Lemma 4.2. Local certificate calculus and translation"
+      lean: Ultra.Check.finish
+      module: Ultra.Chunk
+      status: proved
+    - source: "E3 — Lemma 4.2. Local certificate calculus and translation"
+      lean: Ultra.Check.glue
+      module: Ultra.Chunk
+      status: proved
+    - source: "E3 — Lemma 4.2. Local certificate calculus and translation"
+      lean: Ultra.Check.local510
+      module: Ultra.Table510
+      status: proved
+    - source: "E3 — Lemma 4.2. Local certificate calculus and translation"
+      lean: Ultra.Check.local511
+      module: Ultra.Table511
+      status: proved
+    - source: "E3 — Lemma 4.2. Local certificate calculus and translation"
+      lean: Ultra.Check.local512
+      module: Ultra.Table512
+      status: proved
+    - source: "W — Sections 4.3 and 4.4. Key uniqueness, interval sums and certificate workloads"
+      lean: Ultra.Check.localTables
+      module: Ultra.Workload
+      status: proved
+    - source: "W — Sections 4.3 and 4.4. Key uniqueness, interval sums and certificate workloads"
+      lean: Ultra.Check.mixedTables
+      module: Ultra.Workload
+      status: proved
+    - source: "E3 — Lemma 4.2. Local certificate calculus and translation"
+      lean: Ultra.Check.order3
+      module: Ultra.Check
+      status: proved
+    - source: "E3 — Lemma 4.2. Local certificate calculus and translation"
+      lean: Ultra.Check.safe_cube
+      module: Ultra.Check
+      status: proved
+    - source: "E3 — Lemma 4.2. Local certificate calculus and translation"
+      lean: Ultra.Check.safe_lookup
+      module: Ultra.Check
+      status: proved
+    - source: "E3 — Lemma 4.2. Local certificate calculus and translation"
+      lean: Ultra.Check.segment
+      module: Ultra.Chunk
+      status: proved
+    - source: "E3 — Lemma 4.2. Local certificate calculus and translation"
+      lean: Ultra.Check.triple_ok
+      module: Ultra.Check
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.Form.agree
+      module: Ultra.Form
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.Form.mul
+      module: Ultra.Form
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.Form.timesTerm
+      module: Ultra.Form
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.Form.up
+      module: Ultra.Form
+      status: proved
+    - source: "G — Section 1. Distance rule, isometry and denominator"
+      lean: Ultra.Geo.align
+      module: Ultra.Geometry
+      status: proved
+    - source: "G — Section 1. Distance rule, isometry and denominator"
+      lean: Ultra.Geo.denominator
+      module: Ultra.Geometry
+      status: proved
+    - source: "G — Section 1. Distance rule, isometry and denominator"
+      lean: Ultra.Geo.isometry
+      module: Ultra.Geometry
+      status: proved
+    - source: "G — Section 1. Distance rule, isometry and denominator"
+      lean: Ultra.Geo.levels
+      module: Ultra.Geometry
+      status: proved
+    - source: "G — Section 1. Distance rule, isometry and denominator"
+      lean: Ultra.Geo.matching
+      module: Ultra.Geometry
+      status: proved
+    - source: "G — Section 1. Distance rule, isometry and denominator"
+      lean: Ultra.Geo.metric
+      module: Ultra.Geometry
+      status: proved
+    - source: "G — Section 1. Distance rule, isometry and denominator"
+      lean: Ultra.Geo.restrictPiece
+      module: Ultra.Geometry
+      status: proved
+    - source: "M2 — Sections 4.1, 4.3 and 6. Six points and mixed certificate calculus"
+      lean: Ultra.Sieve.bit_remains
+      module: Ultra.Sound
+      status: proved
+    - source: "M2 — Sections 4.1, 4.3 and 6. Six points and mixed certificate calculus"
+      lean: Ultra.Sieve.boundary153
+      module: Ultra.B153
+      status: proved
+    - source: "M2 — Sections 4.1, 4.3 and 6. Six points and mixed certificate calculus"
+      lean: Ultra.Sieve.boundary406
+      module: Ultra.B406
+      status: proved
+    - source: "M2 — Sections 4.1, 4.3 and 6. Six points and mixed certificate calculus"
+      lean: Ultra.Sieve.boundary485
+      module: Ultra.B485
+      status: proved
+    - source: "M2 — Sections 4.1, 4.3 and 6. Six points and mixed certificate calculus"
+      lean: Ultra.Sieve.certificate
+      module: Ultra.Bridge
+      status: proved
+    - source: "M2 — Sections 4.1, 4.3 and 6. Six points and mixed certificate calculus"
+      lean: Ultra.Sieve.code_match
+      module: Ultra.Sound
+      status: proved
+    - source: "M2 — Sections 4.1, 4.3 and 6. Six points and mixed certificate calculus"
+      lean: Ultra.Sieve.dot_match
+      module: Ultra.Sound
+      status: proved
+    - source: "M1 — Lemma 4.1. Mixed collisions and propagation"
+      lean: Ultra.Sieve.down
+      module: Ultra.Mixed
+      status: proved
+    - source: "M2 — Sections 4.1, 4.3 and 6. Six points and mixed certificate calculus"
+      lean: Ultra.Sieve.fits_lookup
+      module: Ultra.Bridge
+      status: proved
+    - source: "M2 — Sections 4.1, 4.3 and 6. Six points and mixed certificate calculus"
+      lean: Ultra.Sieve.fold_bit
+      module: Ultra.Sound
+      status: proved
+    - source: "M2 — Sections 4.1, 4.3 and 6. Six points and mixed certificate calculus"
+      lean: Ultra.Sieve.from_seek
+      module: Ultra.Bridge
+      status: proved
+    - source: "M2 — Sections 4.1, 4.3 and 6. Six points and mixed certificate calculus"
+      lean: Ultra.Sieve.in_table
+      module: Ultra.Bridge
+      status: proved
+    - source: "M2 — Sections 4.1, 4.3 and 6. Six points and mixed certificate calculus"
+      lean: Ultra.Sieve.inside_has
+      module: Ultra.Sound
+      status: proved
+    - source: "M2 — Sections 4.1, 4.3 and 6. Six points and mixed certificate calculus"
+      lean: Ultra.Sieve.marked
+      module: Ultra.Sound
+      status: proved
+    - source: "M1 — Lemma 4.1. Mixed collisions and propagation"
+      lean: Ultra.Sieve.mixed_cancel
+      module: Ultra.Mixed
+      status: proved
+    - source: "M1 — Lemma 4.1. Mixed collisions and propagation"
+      lean: Ultra.Sieve.mixed_iff
+      module: Ultra.Converse
+      status: proved
+    - source: "M1 — Lemma 4.1. Mixed collisions and propagation"
+      lean: Ultra.Sieve.pair_rows
+      module: Ultra.Mixed
+      status: proved
+    - source: "M1 — Lemma 4.1. Mixed collisions and propagation"
+      lean: Ultra.Sieve.persistent
+      module: Ultra.Converse
+      status: proved
+    - source: "M1 — Lemma 4.1. Mixed collisions and propagation"
+      lean: Ultra.Sieve.raise_seven
+      module: Ultra.Mixed
+      status: proved
+    - source: "M1 — Lemma 4.1. Mixed collisions and propagation"
+      lean: Ultra.Sieve.realize
+      module: Ultra.Converse
+      status: proved
+    - source: "M2 — Sections 4.1, 4.3 and 6. Six points and mixed certificate calculus"
+      lean: Ultra.Sieve.rejected
+      module: Ultra.Sound
+      status: proved
+    - source: "M2 — Sections 4.1, 4.3 and 6. Six points and mixed certificate calculus"
+      lean: Ultra.Sieve.run_past
+      module: Ultra.Sound
+      status: proved
+    - source: "M2 — Sections 4.1, 4.3 and 6. Six points and mixed certificate calculus"
+      lean: Ultra.Sieve.run_sound
+      module: Ultra.Sound
+      status: proved
+    - source: "M1 — Lemma 4.1. Mixed collisions and propagation"
+      lean: Ultra.Sieve.shift_entry
+      module: Ultra.Mixed
+      status: proved
+    - source: "M1 — Lemma 4.1. Mixed collisions and propagation"
+      lean: Ultra.Sieve.six_suffices
+      module: Ultra.Mixed
+      status: proved
+    - source: "N — Sections 1 and 4. Coordinate identities and explicit examples"
+      lean: Ultra.affineMoments
+      module: Ultra.Exact
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.after
+      module: Ultra
+      status: proved
+    - source: "A — Equation (3) and Section 4.1. Enumeration and small counts"
+      lean: Ultra.algorithm
+      module: Ultra.Enumeration
+      status: proved
+    - source: "E2 — Section 4.2. Three-row constructions"
+      lean: Ultra.all_large
+      module: Ultra.Examples
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.all_large_cases
+      module: Ultra
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.all_small
+      module: Ultra
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.ascend
+      module: Ultra.Basis
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.ball_unique
+      module: Ultra.Fibres
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.before
+      module: Ultra
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.bounds
+      module: Ultra.Trade
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.by_fibres
+      module: Ultra.Fibres
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.cap
+      module: Ultra.Cap
+      status: proved
+    - source: "W — Sections 4.3 and 4.4. Key uniqueness, interval sums and certificate workloads"
+      lean: Ultra.chain
+      module: Ultra.Endpoints
+      status: proved
+    - source: "M1, N — Lemma 4.1. Mixed collisions and propagation"
+      lean: Ultra.changeKey
+      module: Ultra.Numbers
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.classification
+      module: Ultra
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.cost_cons
+      module: Ultra.Deck
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.cost_inc
+      module: Ultra.Deck
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.count_cons
+      module: Ultra.Deck
+      status: proved
+    - source: "H2 — Corollary 3.2. Critical pairs and divisibility"
+      lean: Ultra.critical_iff
+      module: Ultra.Top
+      status: proved
+    - source: "N — Sections 1 and 4. Coordinate identities and explicit examples"
+      lean: Ultra.cubic
+      module: Ultra.Numbers
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.deck_iff
+      module: Ultra.Deck
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.deck_rows
+      module: Ultra.Deck
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.delta_match
+      module: Ultra.Cap
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.delta_pos
+      module: Ultra.Cap
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.delta_support
+      module: Ultra.Cap
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.descend
+      module: Ultra.Basis
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.distinguishes_iff
+      module: Ultra.Minimum
+      status: proved
+    - source: "H2, A — Corollary 3.2. Critical pairs and divisibility"
+      lean: Ultra.divisible
+      module: Ultra.Enumeration
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.endpointRanges
+      module: Ultra.Exact
+      status: proved
+    - source: "A — Equation (3) and Section 4.1. Enumeration and small counts"
+      lean: Ultra.entries_encode
+      module: Ultra.Enumeration
+      status: proved
+    - source: "A — Equation (3) and Section 4.1. Enumeration and small counts"
+      lean: Ultra.entries_eq
+      module: Ultra.Enumeration
+      status: proved
+    - source: "A — Equation (3) and Section 4.1. Enumeration and small counts"
+      lean: Ultra.enumeration
+      module: Ultra.Enumeration
+      status: proved
+    - source: "M3, M4 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.eventual
+      module: Ultra
+      status: proved
+    - source: "E3 — Lemma 4.2. Local certificate calculus and translation"
+      lean: Ultra.exact_of_local
+      module: Ultra.Move
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.exact_range
+      module: Ultra
+      status: proved
+    - source: "N, F — Sections 1 and 4. Coordinate identities and explicit examples"
+      lean: Ultra.example5
+      module: Ultra.Numbers
+      status: proved
+    - source: "N, F — Sections 1 and 4. Coordinate identities and explicit examples"
+      lean: Ultra.example6
+      module: Ultra.Numbers
+      status: proved
+    - source: "N, F — Sections 1 and 4. Coordinate identities and explicit examples"
+      lean: Ultra.example7
+      module: Ultra.Numbers
+      status: proved
+    - source: "N, F — Sections 1 and 4. Coordinate identities and explicit examples"
+      lean: Ultra.example8
+      module: Ultra.Numbers
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.exchange
+      module: Ultra.Injection
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.extend
+      module: Ultra.Injection
+      status: proved
+    - source: "H2, A — Corollary 3.2. Critical pairs and divisibility"
+      lean: Ultra.extreme
+      module: Ultra.Enumeration
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.fail_small
+      module: Ultra.Tiny
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.fallForm
+      module: Ultra.Basis
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.fall_nat
+      module: Ultra.Basis
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.family_good
+      module: Ultra.Trade
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.family_ne
+      module: Ultra.Trade
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.family_rows
+      module: Ultra.Trade
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.fill_constant
+      module: Ultra.Local
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.fill_good
+      module: Ultra.Local
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.fill_sum
+      module: Ultra.Local
+      status: proved
+    - source: "E2 — Section 4.2. Three-row constructions"
+      lean: Ultra.first
+      module: Ultra.Examples
+      status: proved
+    - source: "S, A — Theorem 1.3. Fixed row size"
+      lean: Ultra.fixed_size
+      module: Ultra.Enumeration
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.fresh
+      module: Ultra.Deck
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.from_cap
+      module: Ultra.Tiny
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.full
+      module: Ultra.High
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.high_iff
+      module: Ultra.High
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.inc_sum
+      module: Ultra.Deck
+      status: proved
+    - source: "M1 — Lemma 4.1. Mixed collisions and propagation"
+      lean: Ultra.internalNode
+      module: Ultra.Exact
+      status: proved
+    - source: "E2 — Section 4.2. Three-row constructions"
+      lean: Ultra.iso_deck
+      module: Ultra.Examples
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.iso_hist
+      module: Ultra.Fibres
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.isolate
+      module: Ultra.High
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.join_one
+      module: Ultra.Trade
+      status: proved
+    - source: "M1, W — Lemma 4.1. Mixed collisions and propagation"
+      lean: Ultra.keyUnique
+      module: Ultra.Endpoints
+      status: proved
+    - source: "H2 — Corollary 3.2. Critical pairs and divisibility"
+      lean: Ultra.large_fibre
+      module: Ultra.Top
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.leastChanged
+      module: Ultra.Exact
+      status: proved
+    - source: "A — Equation (3) and Section 4.1. Enumeration and small counts"
+      lean: Ultra.legal
+      module: Ultra.Enumeration
+      status: proved
+    - source: "A — Equation (3) and Section 4.1. Enumeration and small counts"
+      lean: Ultra.listRows
+      module: Ultra.Enumeration
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.local_criterion
+      module: Ultra.Local
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.local_eq
+      module: Ultra.Fibres
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.local_moments
+      module: Ultra.Fibres
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.local_range
+      module: Ultra
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.lower
+      module: Ultra.Deck
+      status: proved
+    - source: "M2 — Sections 4.1, 4.3 and 6. Six points and mixed certificate calculus"
+      lean: Ultra.lower_six
+      module: Ultra.Six
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.max_at_zero
+      module: Ultra.Trade
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.mem_changed
+      module: Ultra.High
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.minimum_iff
+      module: Ultra.Minimum
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.minimum_of_pred
+      module: Ultra.Local
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.moments_deck
+      module: Ultra.Deck
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.monotone
+      module: Ultra.Local
+      status: proved
+    - source: "E3 — Lemma 4.2. Local certificate calculus and translation"
+      lean: Ultra.move
+      module: Ultra.Move
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.mulU
+      module: Ultra.Basis
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.mulV
+      module: Ultra.Basis
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.never_five_eight
+      module: Ultra
+      status: proved
+    - source: "M1 — Lemma 4.1. Mixed collisions and propagation"
+      lean: Ultra.newWeight
+      module: Ultra.Exact
+      status: proved
+    - source: "M3, M4 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.nine_iff
+      module: Ultra
+      status: proved
+    - source: "H2 — Corollary 3.2. Critical pairs and divisibility"
+      lean: Ultra.noCommon
+      module: Ultra.Endpoints
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.no_two_minima
+      module: Ultra.Minimum
+      status: proved
+    - source: "H2 — Corollary 3.2. Critical pairs and divisibility"
+      lean: Ultra.nonconstant
+      module: Ultra.Top
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.nonmonotone
+      module: Ultra
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.norm_max
+      module: Ultra.Trade
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.norm_sym
+      module: Ultra.Trade
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.norm_valid
+      module: Ultra.Trade
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.obstruction
+      module: Ultra.High
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.only_one
+      module: Ultra.High
+      status: proved
+    - source: "N, F — Sections 1 and 4. Coordinate identities and explicit examples"
+      lean: Ultra.opening
+      module: Ultra.Numbers
+      status: proved
+    - source: "S, M3 — Theorem 1.3. Fixed row size"
+      lean: Ultra.padding
+      module: Ultra.Results
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.pf_le
+      module: Ultra.Cap
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.pf_nat
+      module: Ultra.Cap
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.pf_nonneg
+      module: Ultra.Cap
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.pf_pos
+      module: Ultra.Cap
+      status: proved
+    - source: "H2 — Corollary 3.2. Critical pairs and divisibility"
+      lean: Ultra.plateau
+      module: Ultra.Top
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.plus_fall
+      module: Ultra.Trade
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.powers_hist
+      module: Ultra.Power
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.pred_one
+      module: Ultra.Cap
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.pred_rec
+      module: Ultra.Cap
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.product_eq
+      module: Ultra.Power
+      status: proved
+    - source: "M4 — Corollary 4.3. Eventual patterns"
+      lean: Ultra.propagate
+      module: Ultra.Scale
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.psForm
+      module: Ultra.Form
+      status: proved
+    - source: "N, F — Sections 1 and 4. Coordinate identities and explicit examples"
+      lean: Ultra.rawSix
+      module: Ultra.Numbers
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.rec_rev
+      module: Ultra.Basis
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.rec_sym
+      module: Ultra.Basis
+      status: proved
+    - source: "N — Sections 1 and 4. Coordinate identities and explicit examples"
+      lean: Ultra.reflection
+      module: Ultra.Numbers
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.replace_spec
+      module: Ultra.Injection
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.rise_sum
+      module: Ultra.Deck
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.rotate
+      module: Ultra.Basis
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.row_pw
+      module: Ultra.Basis
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.rows_moments
+      module: Ultra.Basis
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.same_size
+      module: Ultra.Fibres
+      status: proved
+    - source: "S, M3 — Theorem 1.3. Fixed row size"
+      lean: Ultra.saturation
+      module: Ultra.Results
+      status: proved
+    - source: "E2 — Section 4.2. Three-row constructions"
+      lean: Ultra.second
+      module: Ultra.Examples
+      status: proved
+    - source: "N, F — Sections 1 and 4. Coordinate identities and explicit examples"
+      lean: Ultra.seedData
+      module: Ultra.Numbers
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.separate
+      module: Ultra.High
+      status: proved
+    - source: "N, F — Sections 1 and 4. Coordinate identities and explicit examples"
+      lean: Ultra.sevenCount
+      module: Ultra.Numbers
+      status: proved
+    - source: "E2 — Section 4.2. Three-row constructions"
+      lean: Ultra.sharp_ne
+      module: Ultra.Examples
+      status: proved
+    - source: "E2, M2 — Section 4.2. Three-row constructions"
+      lean: Ultra.sharp_six
+      module: Ultra.Six
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.shift
+      module: Ultra.Power
+      status: proved
+    - source: "M2 — Sections 4.1, 4.3 and 6. Six points and mixed certificate calculus"
+      lean: Ultra.six_exact
+      module: Ultra.Six
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.six_iff
+      module: Ultra
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.size_eight
+      module: Ultra.Tiny
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.size_seven
+      module: Ultra.Tiny
+      status: proved
+    - source: "A — Equation (3) and Section 4.1. Enumeration and small counts"
+      lean: Ultra.smallCounts
+      module: Ultra.Enumeration
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.split_sum
+      module: Ultra.Trade
+      status: proved
+    - source: "M4 — Corollary 4.3. Eventual patterns"
+      lean: Ultra.spread
+      module: Ultra.Scale
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.step
+      module: Ultra.Deck
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.sum_by_value
+      module: Ultra.Fibres
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.swap_slots
+      module: Ultra.Injection
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.symForm
+      module: Ultra.Form
+      status: proved
+    - source: "E2 — Section 4.2. Three-row constructions"
+      lean: Ultra.test_three
+      module: Ultra.Examples
+      status: proved
+    - source: "E2 — Section 4.2. Three-row constructions"
+      lean: Ultra.third
+      module: Ultra.Examples
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.three_exact
+      module: Ultra.Results
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.tiny5
+      module: Ultra.Tiny
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.tiny6
+      module: Ultra.Tiny
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.tiny7
+      module: Ultra.Tiny
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.tiny8
+      module: Ultra.Tiny
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.tiny_one
+      module: Ultra.Tiny
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.tiny_rec
+      module: Ultra.Tiny
+      status: proved
+    - source: "H1 — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.top
+      module: Ultra.Power
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.transfer
+      module: Ultra.Injection
+      status: proved
+    - source: "N — Sections 1 and 4. Coordinate identities and explicit examples"
+      lean: Ultra.translate
+      module: Ultra.Numbers
+      status: proved
+    - source: "E1, E2 — Section 4.1. Two rows"
+      lean: Ultra.two
+      module: Ultra.Examples
+      status: proved
+    - source: "E1, M3 — Section 4.1. Two rows"
+      lean: Ultra.two_exact
+      module: Ultra.Results
+      status: proved
+    - source: "E1, A — Section 4.1. Two rows"
+      lean: Ultra.two_subsets
+      module: Ultra.Enumeration
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.universal
+      module: Ultra.Results
+      status: proved
+    - source: "M4 — Corollary 4.3. Eventual patterns"
+      lean: Ultra.unscale
+      module: Ultra.Scale
+      status: proved
+    - source: "H1, A — Theorem 1.1 and Lemma 3.1. Upper range and changed fibres"
+      lean: Ultra.upper_test
+      module: Ultra.Enumeration
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.valid_size
+      module: Ultra.Form
+      status: proved
+    - source: "S — Theorem 1.3. Fixed row size"
+      lean: Ultra.vanish
+      module: Ultra.Trade
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.varying_bound
+      module: Ultra.Minimum
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.varying_threshold
+      module: Ultra
+      status: proved
+    - source: "M3 — Theorem 1.2. Exact orders and subclass thresholds"
+      lean: Ultra.varying_upper
+      module: Ultra.Minimum
+      status: proved
+    - source: "A — Equation (3) and Section 4.1. Enumeration and small counts"
+      lean: Ultra.vector_eq
+      module: Ultra.Enumeration
+      status: proved
+    - source: "D1 — Proposition 2.1. Moment equivalence and supporting lemmas"
+      lean: Ultra.wt_cons
+      module: Ultra.Injection
+      status: proved
