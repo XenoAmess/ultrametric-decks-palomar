@@ -1,8 +1,8 @@
 # Minimum Reconstruction Orders for Three-Level Ultrametric Spaces
 
-Jin Xu · [Preprint v1 and reproduction package](https://doi.org/10.5281/zenodo.25635367)
+Jin Xu · [Preprint v2 and reproduction package](https://doi.org/10.5281/zenodo.25641927)
 
-This is the Lean 4.37.1 proof snapshot for the v1 preprint. Each space has
+This is the Lean 4.37.1 proof snapshot for the v2 preprint. Each space has
 b rows of m points, with three nonempty cells per row and fixed distance
 levels. The deck counts all subsets of exactly k points up to isometry.
 
@@ -19,8 +19,14 @@ and auxiliary lemmas. Existence of a nine-point instance remains open.
   The 18 groups and the original table generators are in the preprint archive.
 * paper-release.json identifies the exact edition and the DOI series.
 
+The v2 paper cites the original [v1 proof snapshot](https://github.com/XenoAmess/ultrametric-decks-palomar/tree/b84fa711df3b3c7a879210e6ffd6e80d035cf33d).
+All 96 Lean files and the comparator configuration are unchanged. The v1 DOI
+in the header of Challenge.lean identifies the source of those statements.
+The v2 archive includes the same proof inputs and a revised manuscript.
+
 The comparison version uses the Lean module system, an explicit result
-type on the changed-fibre set, grouping of related recursive definitions\nto avoid differing generated matcher names, and extra import edges to schedule costly
+type on the changed-fibre set, grouping of related recursive definitions
+to avoid differing generated matcher names, and extra import edges to schedule costly
 computations. It omits the unused historical pilot table. The proof bodies
 and mathematical inputs come from the preprint archive. OpenAI Codex assisted
 with the mathematics, formalization, checks and writing, as described in the

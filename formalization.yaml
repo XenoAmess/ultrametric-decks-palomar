@@ -18,14 +18,14 @@ classification:
 sources:
   - title: Minimum Reconstruction Orders for Three-Level Ultrametric Spaces
     type: article
-    id: 10.5281/zenodo.25635367
-    location: https://doi.org/10.5281/zenodo.25635367
+    id: 10.5281/zenodo.25641927
+    location: https://doi.org/10.5281/zenodo.25641927
     relationship: formalizes
     authors: [Jin Xu]
-    note: Preprint v1 includes the original sources, table generators and bibliography.
+    note: Preprint v2 includes the original sources, table generators and bibliography.
 status:
   scope: >-
-    The 246 explicit comparison statements cover 18 groups in the v1 archive.
+    The 246 explicit comparison statements cover 18 groups in the v2 archive.
     These include the main theorems, lemmas, corollaries, constructions, examples,
     auxiliary computations, enumeration, metric interpretation and the exact
     subset-frequency model. Three-row reconstruction is decided for every row size
