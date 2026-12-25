@@ -11,21 +11,6 @@ public import Ultra.Table512
 
 namespace Ultra.Check
 open Ultra.Sieve
-def volume : Tree → ℕ × ℕ × ℕ × ℕ
-  | .nil => (0,0,0,0)
-  | .node _ vs l r =>
-    let a := volume l
-    let b := volume r
-    let n := vs.length
-    (n+a.1+b.1,1+a.2.1+b.2.1,max n (max a.2.2.1 b.2.2.1),
-      n*(n+1)*(n+2)/6+a.2.2.2+b.2.2.2)
-
-def sizes : Bag → ℕ × ℕ
-  | .leaf _ vs =>
-    let n := vs.length
-    (n*(n-1)/2,n*(n-1)*(n-2)/6)
-  | .pair l r => ((sizes l).1 + (sizes r).1,(sizes l).2 + (sizes r).2)
-
 def work (g : Bag) :=
   let v := sizes g
   (v.1,v.1*(v.1-1)/2,v.2)

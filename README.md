@@ -20,7 +20,7 @@ and auxiliary lemmas. Existence of a nine-point instance remains open.
 * paper-release.json identifies the exact edition and the DOI series.
 
 The comparison version uses the Lean module system, an explicit result
-type on the changed-fibre set and extra import edges to schedule costly
+type on the changed-fibre set, grouping of related recursive definitions\nto avoid differing generated matcher names, and extra import edges to schedule costly
 computations. It omits the unused historical pilot table. The proof bodies
 and mathematical inputs come from the preprint archive. OpenAI Codex assisted
 with the mathematics, formalization, checks and writing, as described in the

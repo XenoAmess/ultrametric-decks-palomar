@@ -6,19 +6,6 @@ public import Ultra.Sound
 namespace Ultra.Sieve
 open Check
 
-def firstKey : Bag → ℕ
-  | .leaf u _ => u
-  | .pair l _ => firstKey l
-
-def seek (u : ℕ) : Bag → List ℕ
-  | .leaf k vs => if u = k then vs else []
-  | .pair l r => if u < firstKey r then seek u l else seek u r
-
-def fits (S : Bag) : Tree → Bool
-  | .nil => true
-  | .node u vs l r =>
-    (vs.length ≤ 1 || vs == seek u S) && fits S l && fits S r
-
 theorem fits_lookup {S : Bag} {T : Tree} (h : fits S T = true) (u : ℕ) :
     (lookup T u).length ≤ 1 ∨ lookup T u = seek u S := by
   induction T with

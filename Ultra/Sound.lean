@@ -85,10 +85,6 @@ theorem rejected {L : Plan} (v : Valid L) {T : Bag} {past : Flags}
     apply ih (fun j hj => sub j (List.mem_cons_of_mem _ hj))
     rw [Nat.testBit_and, i,bit_remains v (sub _ (by simp)) h hb hc]; rfl
 
-def Inside (a : Key) : Bag → Prop
-  | .leaf u vs => a ∈ block u vs
-  | .pair l r => Inside a l ∨ Inside a r
-
 theorem marked (L : Plan) (r : Mode) {a : Key} {V : List Key} (ha : a ∈ V) :
     (mark L r V).testBit (code L r a) = true := by
   induction V with

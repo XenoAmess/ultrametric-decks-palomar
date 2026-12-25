@@ -121,6 +121,11 @@ theorem mulV (i j a b c : ℕ) : mixed i (j+1) a b c = mixed i j (a+1) (b+1) (c+
 theorem mulU (i j a b c : ℕ) : mixed (i+1) j a b c = fun x => mixed i j (a+1) (b+1) c x + mixed i j a (b+1) (c+1) x + mixed i j (a+1) b (c+1) x := by sorry
 theorem rows_moments (e : Rows s t X Y k) : Moments s t X Y k := by sorry
 end Ultra
+namespace Ultra.Sieve
+def fold (p n : ℕ) : ℕ → ℕ
+  | 0 => n
+  | e+1 => fold p (n ||| (n >>> (p * 2^e))) e
+end Ultra.Sieve
 -- Ultra.Deck
 namespace Ultra
 open Finset
@@ -348,21 +353,6 @@ theorem order3 {L : List ℕ} {a b c : ℕ} (ha : a ∈ L) (hb : b ∈ L) (hc : 
 theorem safe_cube {L : List ℕ} (h : safe L = true) {a b c d e f : ℕ} (ha : a ∈ L) (hb : b ∈ L) (hc : c ∈ L) (hd : d ∈ L) (he : e ∈ L) (hf : f ∈ L) (h1 : (a:ℤ) + b + c = (d:ℤ) + e + f) (h2 : (a:ℤ)^2 + (b:ℤ)^2 + (c:ℤ)^2 = (d:ℤ)^2 + (e:ℤ)^2 + (f:ℤ)^2) : (a:ℤ)^3 + (b:ℤ)^3 + (c:ℤ)^3 = (d:ℤ)^3 + (e:ℤ)^3 + (f:ℤ)^3 := by sorry
 theorem checked {m : ℕ} {T : Tree} (hs : sound T = true) (hc : cover m T = true) : LocalFree 3 m 2 := by sorry
 end Ultra.Check
--- Ultra.Chunk
-namespace Ultra.Check
-theorem glue {u : ℕ} {vs : List ℕ} {l r : Tree} (a : safe vs = true) (b : sound l = true) (c : sound r = true) : sound (.node u vs l r) = true := by sorry
-def row (m : ℕ) (T : Tree) (x : ℕ) :=
-  (List.range ((m-x)/2+1)).all fun y =>
-    if 0 < x ∧ x ≤ y then
-      let a : Ball := ⟨x,y,m-x-y⟩
-      (lookup T a.u).contains a.v
-    else true
-def seg (m : ℕ) (T : Tree) (l r : ℕ) := ∀ x, l ≤ x → x < r → row m T x = true
-theorem segment {m : ℕ} {T : Tree} {l r : ℕ} (h : (List.range' l (r-l)).all (row m T) = true) : seg m T l r := by sorry
-theorem combine {m : ℕ} {T : Tree} {l d r : ℕ} (a : seg m T l d) (b : seg m T d r) : seg m T l r := by sorry
-theorem finish {m : ℕ} {T : Tree} (h : seg m T 0 (m/3+1)) : cover m T = true := by sorry
-end Ultra.Check
--- Ultra.Sieve
 namespace Ultra.Sieve
 open Check
 structure Key where
@@ -388,15 +378,6 @@ def dot (f : Map3) (a : Key) : ℕ :=
 def code (L : Plan) (r : Mode) (a : Key) :=
   (dot L.base a + L.p * dot r.extra a) % (L.p*r.t)
 def low (L : Plan) (a : Key) := dot L.base a % L.p
-def fold (p n : ℕ) : ℕ → ℕ
-  | 0 => n
-  | e+1 => fold p (n ||| (n >>> (p * 2^e))) e
-abbrev Flags := Mode → ℕ
-def possible (L : Plan) (past all : Flags) (a : Key) (r : Mode) :=
-  fold L.p (past r &&& (all r >>> code L r a)) 6
-def reject (L : Plan) (past all : Flags) (a : Key) : List Mode → ℕ → Bool
-  | [], n => n == 0
-  | r :: rs, n => n == 0 || reject L past all a rs (n &&& possible L past all a r)
 def block (u : ℕ) (vs : List ℕ) : List Key :=
   vs.flatMap fun x => (vs.filter (· < x)).map (key u x)
 def mark (L : Plan) (r : Mode) (V : List Key) : ℕ :=
@@ -407,6 +388,59 @@ inductive Bag where
 def flags (L : Plan) (r : Mode) : Bag → ℕ
   | .leaf u vs => mark L r (block u vs)
   | .pair l h => flags L r l ||| flags L r h
+def Inside (a : Key) : Bag → Prop
+  | .leaf u vs => a ∈ block u vs
+  | .pair l r => Inside a l ∨ Inside a r
+def firstKey : Bag → ℕ
+  | .leaf u _ => u
+  | .pair l _ => firstKey l
+def seek (u : ℕ) : Bag → List ℕ
+  | .leaf k vs => if u = k then vs else []
+  | .pair l r => if u < firstKey r then seek u l else seek u r
+def fits (S : Bag) : Tree → Bool
+  | .nil => true
+  | .node u vs l r =>
+    (vs.length ≤ 1 || vs == seek u S) && fits S l && fits S r
+end Ultra.Sieve
+namespace Ultra.Check
+open Ultra.Sieve
+def volume : Tree → ℕ × ℕ × ℕ × ℕ
+  | .nil => (0,0,0,0)
+  | .node _ vs l r =>
+    let a := volume l
+    let b := volume r
+    let n := vs.length
+    (n+a.1+b.1,1+a.2.1+b.2.1,max n (max a.2.2.1 b.2.2.1),
+      n*(n+1)*(n+2)/6+a.2.2.2+b.2.2.2)
+def sizes : Bag → ℕ × ℕ
+  | .leaf _ vs =>
+    let n := vs.length
+    (n*(n-1)/2,n*(n-1)*(n-2)/6)
+  | .pair l r => ((sizes l).1 + (sizes r).1,(sizes l).2 + (sizes r).2)
+end Ultra.Check
+-- Ultra.Chunk
+namespace Ultra.Check
+theorem glue {u : ℕ} {vs : List ℕ} {l r : Tree} (a : safe vs = true) (b : sound l = true) (c : sound r = true) : sound (.node u vs l r) = true := by sorry
+def row (m : ℕ) (T : Tree) (x : ℕ) :=
+  (List.range ((m-x)/2+1)).all fun y =>
+    if 0 < x ∧ x ≤ y then
+      let a : Ball := ⟨x,y,m-x-y⟩
+      (lookup T a.u).contains a.v
+    else true
+def seg (m : ℕ) (T : Tree) (l r : ℕ) := ∀ x, l ≤ x → x < r → row m T x = true
+theorem segment {m : ℕ} {T : Tree} {l r : ℕ} (h : (List.range' l (r-l)).all (row m T) = true) : seg m T l r := by sorry
+theorem combine {m : ℕ} {T : Tree} {l d r : ℕ} (a : seg m T l d) (b : seg m T d r) : seg m T l r := by sorry
+theorem finish {m : ℕ} {T : Tree} (h : seg m T 0 (m/3+1)) : cover m T = true := by sorry
+end Ultra.Check
+-- Ultra.Sieve
+namespace Ultra.Sieve
+open Check
+abbrev Flags := Mode → ℕ
+def possible (L : Plan) (past all : Flags) (a : Key) (r : Mode) :=
+  fold L.p (past r &&& (all r >>> code L r a)) 6
+def reject (L : Plan) (past all : Flags) (a : Key) : List Mode → ℕ → Bool
+  | [], n => n == 0
+  | r :: rs, n => n == 0 || reject L past all a rs (n &&& possible L past all a r)
 def total (L : Plan) (T : Bag) (r : Mode) :=
   let n := flags L r T
   n ||| (n <<< (L.p*r.t))
@@ -429,9 +463,6 @@ def Has (L : Plan) (f : Flags) (a : Key) :=
   ∀ r ∈ L.modes, (f r).testBit (code L r a) = true
 theorem bit_remains {L : Plan} (v : Valid L) {T : Bag} {past : Flags} {r : Mode} (hr : r ∈ L.modes) {a b c : Key} (h : Matches a b c) (hb : Has L past b) (hc : Has L (flags L · T) c) : (possible L past (total L T) a r).testBit (low L b) = true := by sorry
 theorem rejected {L : Plan} (v : Valid L) {T : Bag} {past : Flags} {a b c : Key} (h : Matches a b c) (hb : Has L past b) (hc : Has L (flags L · T) c) (rs : List Mode) (sub : ∀ r ∈ rs, r ∈ L.modes) (n : ℕ) (i : n.testBit (low L b) = true) : reject L past (total L T) a rs n = false := by sorry
-def Inside (a : Key) : Bag → Prop
-  | .leaf u vs => a ∈ block u vs
-  | .pair l r => Inside a l ∨ Inside a r
 theorem marked (L : Plan) (r : Mode) {a : Key} {V : List Key} (ha : a ∈ V) : (mark L r V).testBit (code L r a) = true := by sorry
 theorem inside_has (L : Plan) {T : Bag} {a : Key} (ha : Inside a T) : Has L (flags L · T) a := by sorry
 theorem run_past {L : Plan} (v : Valid L) {T S : Bag} {past : Flags} (goodRun : run L (total L T) S past = true) {a b c : Key} (ha : Inside a S) (hb : Has L past b) (hc : Inside c T) (h : Matches a b c) : False := by sorry
@@ -440,16 +471,6 @@ end Ultra.Sieve
 -- Ultra.Bridge
 namespace Ultra.Sieve
 open Check
-def firstKey : Bag → ℕ
-  | .leaf u _ => u
-  | .pair l _ => firstKey l
-def seek (u : ℕ) : Bag → List ℕ
-  | .leaf k vs => if u = k then vs else []
-  | .pair l r => if u < firstKey r then seek u l else seek u r
-def fits (S : Bag) : Tree → Bool
-  | .nil => true
-  | .node u vs l r =>
-    (vs.length ≤ 1 || vs == seek u S) && fits S l && fits S r
 theorem fits_lookup {S : Bag} {T : Tree} (h : fits S T = true) (u : ℕ) : (lookup T u).length ≤ 1 ∨ lookup T u = seek u S := by sorry
 theorem from_seek {S : Bag} {u x y : ℕ} (hx : x ∈ seek u S) (hy : y ∈ seek u S) (lt : y < x) : Inside (key u x y) S := by sorry
 def Entry (m : ℕ) (u x : ℤ) : Prop :=
@@ -747,19 +768,6 @@ end Ultra.Sieve
 -- Ultra.Workload
 namespace Ultra.Check
 open Ultra.Sieve
-def volume : Tree → ℕ × ℕ × ℕ × ℕ
-  | .nil => (0,0,0,0)
-  | .node _ vs l r =>
-    let a := volume l
-    let b := volume r
-    let n := vs.length
-    (n+a.1+b.1,1+a.2.1+b.2.1,max n (max a.2.2.1 b.2.2.1),
-      n*(n+1)*(n+2)/6+a.2.2.2+b.2.2.2)
-def sizes : Bag → ℕ × ℕ
-  | .leaf _ vs =>
-    let n := vs.length
-    (n*(n-1)/2,n*(n-1)*(n-2)/6)
-  | .pair l r => ((sizes l).1 + (sizes r).1,(sizes l).2 + (sizes r).2)
 def work (g : Bag) :=
   let v := sizes g
   (v.1,v.1*(v.1-1)/2,v.2)

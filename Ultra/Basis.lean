@@ -137,3 +137,10 @@ theorem rows_moments (e : Rows s t X Y k) : Moments s t X Y k := by
   exact mul_left_cancel₀ (by decide : (6:ℤ) ≠ 0) p
 
 end Ultra
+
+namespace Ultra.Sieve
+def fold (p n : ℕ) : ℕ → ℕ
+  | 0 => n
+  | e+1 => fold p (n ||| (n >>> (p * 2^e))) e
+
+end Ultra.Sieve

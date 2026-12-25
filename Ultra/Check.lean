@@ -129,3 +129,89 @@ theorem checked {m : ℕ} {T : Tree} (hs : sound T = true) (hc : cover m T = tru
     (mem hy uy f (by simp)) <;> omega
 
 end Ultra.Check
+
+namespace Ultra.Sieve
+open Check
+structure Key where
+  u : ℕ
+  d : ℕ
+  e : ℕ
+
+def key (u x y : ℕ) : Key := ⟨u, x-y, x*x-y*y⟩
+
+def Matches (a b c : Key) : Prop :=
+  a.d+b.d = c.d ∧ a.u*a.d + b.u*b.d = c.u*c.d ∧ a.e + b.e = c.e
+
+structure Map3 where
+  x : ℕ
+  y : ℕ
+  z : ℕ
+
+structure Mode where
+  t : ℕ
+  extra : Map3
+
+structure Plan where
+  p : ℕ
+  base : Map3
+  modes : List Mode
+
+def dot (f : Map3) (a : Key) : ℕ :=
+  f.x*a.d + f.y*(a.u*a.d) + f.z*a.e
+
+def code (L : Plan) (r : Mode) (a : Key) :=
+  (dot L.base a + L.p * dot r.extra a) % (L.p*r.t)
+
+def low (L : Plan) (a : Key) := dot L.base a % L.p
+
+def block (u : ℕ) (vs : List ℕ) : List Key :=
+  vs.flatMap fun x => (vs.filter (· < x)).map (key u x)
+
+def mark (L : Plan) (r : Mode) (V : List Key) : ℕ :=
+  V.foldr (fun a n => (1 <<< code L r a) ||| n) 0
+
+inductive Bag where
+  | leaf (u : ℕ) (vs : List ℕ)
+  | pair (l r : Bag)
+
+def flags (L : Plan) (r : Mode) : Bag → ℕ
+  | .leaf u vs => mark L r (block u vs)
+  | .pair l h => flags L r l ||| flags L r h
+
+def Inside (a : Key) : Bag → Prop
+  | .leaf u vs => a ∈ block u vs
+  | .pair l r => Inside a l ∨ Inside a r
+
+def firstKey : Bag → ℕ
+  | .leaf u _ => u
+  | .pair l _ => firstKey l
+
+def seek (u : ℕ) : Bag → List ℕ
+  | .leaf k vs => if u = k then vs else []
+  | .pair l r => if u < firstKey r then seek u l else seek u r
+
+def fits (S : Bag) : Tree → Bool
+  | .nil => true
+  | .node u vs l r =>
+    (vs.length ≤ 1 || vs == seek u S) && fits S l && fits S r
+
+end Ultra.Sieve
+
+namespace Ultra.Check
+open Ultra.Sieve
+def volume : Tree → ℕ × ℕ × ℕ × ℕ
+  | .nil => (0,0,0,0)
+  | .node _ vs l r =>
+    let a := volume l
+    let b := volume r
+    let n := vs.length
+    (n+a.1+b.1,1+a.2.1+b.2.1,max n (max a.2.2.1 b.2.2.1),
+      n*(n+1)*(n+2)/6+a.2.2.2+b.2.2.2)
+
+def sizes : Bag → ℕ × ℕ
+  | .leaf _ vs =>
+    let n := vs.length
+    (n*(n-1)/2,n*(n-1)*(n-2)/6)
+  | .pair l r => ((sizes l).1 + (sizes r).1,(sizes l).2 + (sizes r).2)
+
+end Ultra.Check
